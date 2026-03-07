@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+html {
+  background-color: #111111;
+  color: #e5e5e5;
+}
+
+/* Shiki가 생성하는 pre 태그와 prose 스타일 충돌 방지 */
+.prose pre {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.prose :where(code):not(:where(pre code)) {
+  background-color: #1e1e1e;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  color: #e5e5e5;
+}
+
+/* Shiki 코드 블록 래퍼 스타일 */
+.prose .shiki {
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+}
